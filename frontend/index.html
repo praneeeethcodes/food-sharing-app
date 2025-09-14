@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Sharing App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Food Sharing App</h1>
+  <form id="foodForm" autocomplete="off">
+    <input id="title" placeholder="e.g. 5 samosas" required>
+    <input id="quantity" placeholder="Qty" required style="width:70px;">
+    <input id="location" placeholder="Location" required>
+    <button type="submit">Post</button>
+  </form>
+  <ul id="postList"></ul>
+  <script>
+
+    function getPosts() {
+      return JSON.parse(localStorage.getItem('foodPosts') || '[]');
+    }
+    function savePosts(posts) {
+      localStorage.setItem('foodPosts', JSON.stringify(posts));
+    }
+    function renderPosts() {
+      const posts = getPosts();
+      const list = document.getElementById('postList');
+      list.innerHTML = '';
+      if (posts.length === 0) {
+        list.innerHTML = '<li style="text-align:center;color:#aaa;">No posts yet.</li>';
+        return;
+      }
+      posts.forEach((p, i) => {
+        const li = document.createElement('li');
+        li.className = p.claimed ? 'claimed' : '';
+        li.innerHTML = `<span><b>${p.title}</b> <span class="meta">(${p.quantity}) @ ${p.location}</span></span>` +
+          (p.claimed ? `<span class="claimed-label">Claimed</span>` : `<button data-i="${i}">Claim</button>`);
+        if (!p.claimed) {
+          li.querySelector('button').onclick = function() {
+            p.claimed = true;
+            savePosts(posts);
+            renderPosts();
+          };
+        }
+        list.appendChild(li);
+      });
+    }
+    document.getElementById('foodForm').onsubmit = function(e) {
+      e.preventDefault();
+      const title = document.getElementById('title').value.trim();
+      const quantity = document.getElementById('quantity').value.trim();
+      const location = document.getElementById('location').value.trim();
+      if (!title || !quantity || !location) return;
+      const posts = getPosts();
+      posts.push({ title, quantity, location, claimed: false });
+      savePosts(posts);
+      this.reset();
+      renderPosts();
+    };
+    renderPosts();
+  </script>
+</body>
+</html>
