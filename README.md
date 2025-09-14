@@ -1,34 +1,57 @@
-# Community Driven Food Sharing App
+# 🍴 FoodShare – Community-Driven Food Sharing App
+*Hackathon Project – 36-Hour Build*
 
-Welcome to your first hackathon project! This is a minimal, modern web app for sharing surplus food in your community.
-
-## 🚀 How to Run
-1. Open `frontend/index.html` in your browser.
-2. No backend or server needed—everything runs locally.
-
-## 👥 Team Collaboration
-- Add your teammates as collaborators on GitHub (Settings > Collaborators).
-- Use `git pull` to get the latest code, and `git push` to share your changes.
-- Communicate often and commit regularly!
-
-## 📝 Task Ideas
-- Polish the UI/UX
-- Add a backend (Node.js, Firebase, etc.)
-- Add user authentication
-- Add a map for locations
-- Write documentation
-
-## 🤝 Contributing
-1. Create a new branch for your feature: `git checkout -b feature-name`
-2. Make your changes and commit: `git commit -m "Describe your change"`
-3. Push your branch: `git push origin feature-name`
-4. Open a Pull Request on GitHub
-
-## 💡 Tips
-- Keep your code and commits small and focused.
-- Ask for help if you get stuck!
-- Have fun and learn as much as you can.
+> **Tagline:** Reduce food waste by connecting people with surplus food to neighbors and NGOs in real time .
 
 ---
 
-Good luck, and happy hacking!
+## 🚀 About
+Built in **36 hours** during an " CODESURFERS " hackathon, **FoodShare** is a proof of concept web app that lets anyone:
+
+1. **Post surplus food** – Add a title, quantity, location, and notes.
+2. **Browse & claim** – View nearby offers and claim them before they expire.
+3. **Track status** – See whether food is still available or already claimed.
+
+Our mission is to cut food waste while helping hungry communities—starting with a simple MVP that *actually works*.
+
+---
+
+## 🏗️ Tech Stack
+| Layer       | Tech |
+|-------------|------|
+
+| Frontend    | [React 18](https://react.dev/) + [Vite](https://vitejs.dev/) |
+
+| Backend     | [Node.js](https://nodejs.org/) + [Express](https://expressjs.com/) |
+
+| Database    | [lowdb](https://github.com/typicode/lowdb) (lightweight JSON storage) |
+
+| Styling     | Plain CSS – zero heavy frameworks for speed |
+
+Why this stack? **Speed over complexity.** We needed something our rookie team could ship in under two days.
+
+---
+
+## ⚡ Quick Start
+Clone and run both servers locally.
+
+```bash
+# Backend
+cd backend
+npm install
+npm start      # -> http://localhost:4000
+
+# Frontend
+cd ../frontend
+npm install
+npm run dev    # -> http://localhost:5173
+
+---
+
+## 🔄 Post-Hackathon
+
+The 36-hour hackathon may be over, but the mission isn’t.  
+
+I’m actively improving **FoodShare**—]tightening the codebase, exploring real geolocation, and prepping for a wider pilot .
+
+> *“A prototype proves what’s possible; the grind turns it into impact.”* 
